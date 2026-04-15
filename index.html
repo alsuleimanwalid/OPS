@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <title>OPS-Code Generator HKL</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f0f2f5; padding: 20px; color: #1c1e21; }
+        .container { max-width: 1000px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #004a99; border-bottom: 3px solid #004a99; padding-bottom: 10px; text-align: center; }
+        .stand-info { text-align: center; color: #65676b; font-size: 0.9em; margin-bottom: 20px; }
+        .section { margin-bottom: 20px; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; }
+        .section-title { background: #f8f9fa; padding: 12px 15px; font-weight: bold; color: #004a99; border-bottom: 1px solid #ddd; }
+        .instruction { font-size: 0.85em; color: #d93025; font-style: italic; margin-left: 10px; }
+        .option-item { padding: 10px 15px; display: flex; align-items: center; border-bottom: 1px solid #f0f0f0; transition: background 0.2s; }
+        .option-item:last-child { border-bottom: none; }
+        .option-item:hover { background-color: #fdfdfd; }
+        input[type="checkbox"], input[type="radio"] { margin-right: 12px; cursor: pointer; scale: 1.2; }
+        label { cursor: pointer; flex-grow: 1; }
+        .code-label { font-family: 'Courier New', monospace; font-weight: bold; color: #e67e22; background: #fff3e0; padding: 2px 6px; border-radius: 4px; margin-left: 10px; }
+        
+        /* Footer Area */
+        .result-box { position: sticky; bottom: 0; background: #1c1e21; color: white; padding: 20px; border-radius: 8px 8px 0 0; margin-top: 30px; }
+        textarea { width: 100%; height: 60px; margin-top: 10px; padding: 12px; border-radius: 5px; border: none; font-size: 1.2em; font-weight: bold; background: #fff; color: #333; resize: none; box-sizing: border-box; }
+        .button-group { display: flex; gap: 10px; margin-top: 15px; }
+        .copy-btn { background: #28a745; color: white; border: none; padding: 12px; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.3s; flex: 2; }
+        .copy-btn:hover { background: #218838; }
+        .reset-btn { background: #dc3545; color: white; border: none; padding: 12px; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.3s; flex: 1; }
+        .reset-btn:hover { background: #c82333; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>OPS-Code Zusammenfassung HKL</h1>
+    <p class="stand-info">Stand: 06.02.2026</p>
+
+    <div class="section">
+        <div class="section-title">Rechtsherz-Katheteruntersuchung <span class="instruction">(nur EINE davon)</span></div>
+        <div class="option-item"><input type="radio" name="rhk" class="ops-trigger" value="1-273.1" id="rhk1"><label for="rhk1">Standard, Oxymetrie</label><span class="code-label">1-273.1</span></div>
+        <div class="option-item"><input type="radio" name="rhk" class="ops-trigger" value="1.273.2" id="rhk2"><label for="rhk2">Mit Druckmessung und Gradienten</label><span class="code-label">1.273.2</span></div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Linksherz-Katheteruntersuchung <span class="instruction">(nur EINE davon)</span></div>
+        <div class="option-item"><input type="radio" name="lhk" class="ops-trigger" value="1-275.0" id="lhk0"><label for="lhk0">Koronarangiographie ohne weitere Maßnahmen</label><span class="code-label">1-275.0</span></div>
+        <div class="option-item"><input type="radio" name="lhk" class="ops-trigger" value="1-275.1" id="lhk1"><label for="lhk1">Koronarangiographie und Druckmessung im linken Ventrikel</label><span class="code-label">1-275.1</span></div>
+        <div class="option-item"><input type="radio" name="lhk" class="ops-trigger" value="1-275.2" id="lhk2"><label for="lhk2">Koronarangiographie: Lävogramm (Druckmessung)</label><span class="code-label">1-275.2</span></div>
+        <div class="option-item"><input type="radio" name="lhk" class="ops-trigger" value="1-275.3" id="lhk3"><label for="lhk3">Koronarangiographie, Lävogramm + Aortographie</label><span class="code-label">1-275.3</span></div>
+        <div class="option-item"><input type="radio" name="lhk" class="ops-trigger" value="1-275.4" id="lhk4"><label for="lhk4">Koronarangiographie: nur Aortographie (ohne Lävogramm)</label><span class="code-label">1-275.4</span></div>
+        <div class="option-item"><input type="radio" name="lhk" class="ops-trigger" value="1-275.5" id="lhk5"><label for="lhk5">Koronarangiographie von Bypassgefäßen</label><span class="code-label">1-275.5</span></div>
+        <div class="option-item"><input type="radio" name="lhk" class="ops-trigger" value="1-279.0" id="lhk7"><label for="lhk7">Bestimmung des Herzvolumens und der Austreibungsfraktion</label><span class="code-label">1-279.0</span></div>
+        <div class="option-item"><input type="radio" name="lhk" class="ops-trigger" value="1-279.a" id="lhk6"><label for="lhk6">Koronarangiographie mit FFR-Messung</label><span class="code-label">1-279.a</span></div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">PTCA / Abbruch <span class="instruction">(nur EINE davon)</span></div>
+        <div class="option-item"><input type="radio" name="ptca" class="ops-trigger" value="8-837.00" id="p1"><label for="p1">PTCA: Ballon-Angioplastie: eine Koronarterie</label><span class="code-label">8-837.00</span></div>
+        <div class="option-item"><input type="radio" name="ptca" class="ops-trigger" value="8-830.9" id="p2"><label for="p2">PTCA: Abbruch (keine Drahtpassage, Material verbraucht)</label><span class="code-label">8-830.9</span></div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Stentimplantation <span class="instruction">(nur EINE davon)</span></div>
+        <div class="option-item"><input type="radio" name="stent_type" class="ops-trigger" value="8-837.m0" id="sm0"><label for="sm0">PTCA-DES: ein Stent in eine Koronarterie</label><span class="code-label">8-837.m0</span></div>
+        <div class="option-item"><input type="radio" name="stent_type" class="ops-trigger" value="8-837.m1" id="sm1"><label for="sm1">PTCA-DES: zwei Stents in eine Koronarterie</label><span class="code-label">8-837.m1</span></div>
+        <div class="option-item"><input type="radio" name="stent_type" class="ops-trigger" value="8-837.w0" id="sw0"><label for="sw0">PTCA: ein beschichteter Stent in eine Koronarterie</label><span class="code-label">8-837.w0</span></div>
+        <div class="option-item"><input type="radio" name="stent_type" class="ops-trigger" value="8-837.w1" id="sw1"><label for="sw1">PTCA: zwei beschichtete Stents in eine Koronarterie</label><span class="code-label">8-837.w1</span></div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Zusatz-Codes für spezifische Stent-Marken</div>
+        <div class="option-item"><input type="checkbox" class="ops-trigger" value="8.83b.00" id="onyx1"><label for="onyx1">Onyx (Medtronic) - 1. Stent</label><span class="code-label">8.83b.00</span></div>
+        <div class="option-item"><input type="checkbox" class="ops-trigger" value="8.83b.00" id="onyx2"><label for="onyx2">Onyx (Medtronic) - 2. Stent</label><span class="code-label">8.83b.00</span></div>
+        <div class="option-item"><input type="checkbox" class="ops-trigger" value="8-83b.0c" id="xience1"><label for="xience1">Xience (Abbott) - 1. Stent</label><span class="code-label">8-83b.0c</span></div>
+        <div class="option-item"><input type="checkbox" class="ops-trigger" value="8-83b.0c" id="xience2"><label for="xience2">Xience (Abbott) - 2. Stent</label><span class="code-label">8-83b.0c</span></div>
+        <div class="option-item"><input type="checkbox" class="ops-trigger" value="8-83b.07" id="coro1"><label for="coro1">Coroflex NEO - 1. Stent</label><span class="code-label">8-83b.07</span></div>
+        <div class="option-item"><input type="checkbox" class="ops-trigger" value="8-83b.07" id="coro2"><label for="coro2">Coroflex NEO - 2. Stent</label><span class="code-label">8-83b.07</span></div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Spezial-Ballons</div>
+        <div class="option-item"><input type="checkbox" class="ops-trigger" value="8-83b.b6" id="b1"><label for="b1">Ballon-DEB: Ein medikamentenfreisetzender Ballon</label><span class="code-label">8-83b.b6</span></div>
+        <div class="option-item"><input type="checkbox" class="ops-trigger" value="8-83b.b7" id="b2"><label for="b2">Ballon-DEB: Zwei medikamentenfreisetzende Ballons</label><span class="code-label">8-83b.b7</span></div>
+        <div class="option-item"><input type="checkbox" class="ops-trigger" value="8-837.q" id="b3"><label for="b3">Blade-Angioplastie (Scoring/Cutting-balloon)</label><span class="code-label">8-837.q</span></div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Zusätze & Notfälle</div>
+        <div class="option-item"><input type="checkbox" class="ops-trigger" value="8-83b.c6" id="z1"><label for="z1">Angioseal</label><span class="code-label">8-83b.c6</span></div>
+        <div class="option-item"><input type="checkbox" class="ops-trigger" value="8-839.46" id="z2"><label for="z2">Impella-Pumpe Anlage</label><span class="code-label">8-839.46</span></div>
+        <div class="option-item"><input type="checkbox" class="ops-trigger" value="8-771" id="z3"><label for="z3">Reanimation</label><span class="code-label">8-771</span></div>
+        <div class="option-item"><input type="checkbox" class="ops-trigger" value="8-640.1" id="z4"><label for="z4">Defibrillation</label><span class="code-label">8-640.1</span></div>
+        <div class="option-item"><input type="checkbox" class="ops-trigger" value="8-152.0" id="z5"><label for="z5">Perikardpunktion</label><span class="code-label">8-152.0</span></div>
+    </div>
+
+    <div class="result-box">
+        <strong>Ausgewählte OPS-Codes:</strong>
+        <textarea id="finalOutput" readonly placeholder="Codes werden hier generiert..."></textarea>
+        <div class="button-group">
+            <button class="copy-btn" onclick="copyToClipboard()">Codes kopieren</button>
+            <button class="reset-btn" onclick="resetAll()">Auswahl zurücksetzen</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const inputs = document.querySelectorAll('.ops-trigger');
+    const output = document.getElementById('finalOutput');
+
+    inputs.forEach(input => {
+        input.addEventListener('change', generateCodes);
+    });
+
+    function generateCodes() {
+        let selected = [];
+        document.querySelectorAll('input[type="radio"]:checked').forEach(r => selected.push(r.value));
+        document.querySelectorAll('input[type="checkbox"]:checked').forEach(c => selected.push(c.value));
+        output.value = selected.join(' + ');
+    }
+
+    function resetAll() {
+        // Uncheck all inputs
+        inputs.forEach(input => {
+            input.checked = false;
+        });
+        // Clear output
+        output.value = "";
+    }
+
+    function copyToClipboard() {
+        if (!output.value) {
+            alert("Bitte wählen Sie zuerst OPS-Codes aus.");
+            return;
+        }
+        output.select();
+        document.execCommand('copy');
+        alert("Kopiert: " + output.value);
+    }
+</script>
+
+</body>
+</html>
